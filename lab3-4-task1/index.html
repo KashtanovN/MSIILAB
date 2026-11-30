@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 1 · Минимум параболы</title>
+<style>
+* {box-sizing:border-box} body {margin:0;background:#f4f5f1;color:#182d2c;font:16px/1.45 "Inter",Arial,sans-serif}
+main,header>div {max-width:1080px;margin:auto} header {background:#153c38;color:white;padding:25px 28px 22px}
+header small {color:#bdd6cf} h1,h2,p {margin:0} h1 {font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;margin:5px 0}
+main {padding:22px 18px 48px} section {background:white;border:1px solid #d3dcd5;border-radius:10px;margin-bottom:16px;padding:20px 24px}
+h2 {font-size:21px;margin-bottom:13px} form {display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+label {font-size:14px;color:#3d514e} input,select,button {font:inherit;color:inherit;border-radius:5px}
+input,select {background:white;border:1px solid #aabbb4;display:block;width:100%;padding:7px;margin-top:4px}
+button {cursor:pointer;border:1px solid #245f52;background:#245f52;color:white;padding:8px 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #b5671e;outline-offset:2px}
+.actions {grid-column:1/-1} .panelhead {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panelhead h2 {margin:0} .panelhead button {background:white;color:#245f52} .scroll {overflow:auto}
+table {border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums;font-size:15px}
+th,td {white-space:nowrap;padding:8px;text-align:right;border-bottom:1px solid #e0e6e3} th {color:#435953;font-size:13px;background:#edf3ef}
+th:first-child,td:first-child {text-align:left} .note {color:#455c55;margin-top:9px;font-size:14px}
+#error {color:#9d341a;margin-left:12px} .summary {margin-top:12px;font-weight:600}
+@media(max-width:800px){form{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){form{grid-template-columns:repeat(2,1fr)}section{padding:16px}header{padding:20px}}
+</style>
+<header><div><small>МСИИ / Лабораторные работы 3–4</small><h1>Поиск минимума квадратичной функции</h1>
+<p>Задание 1 · y(x) = x² + 4</p></div></header>
+<main>
+<section><h2>Параметры генетического алгоритма</h2><form id="controls">
+<label>Особей, N<input name="n" type="number" min="3" max="1000" required></label>
+<label>Поколений, G<input name="g" type="number" min="0" max="1000" required></label>
+<label>Разрез после гена, k<input name="k" type="number" min="1" max="7" required></label>
+<label>Ген мутации, m<input name="m" type="number" min="1" max="8" required></label>
+<label>Кодирование<select name="mode"><option value="AB">А и Б</option><option value="A">А — целое</option><option value="B">Б — вещественное</option></select></label>
+<label>Кроссовер, %<input name="pc" type="number" min="0" max="100" step="any" required></label>
+<label>Мутация, %<input name="pm" type="number" min="0" max="100" step="any" required></label>
+<label>Левая граница, a<input name="a" type="number" step="any" required></label>
+<label>Правая граница, b<input name="b" type="number" step="any" required></label>
+<label>Зерно генератора<input name="seed" type="number" min="0" max="4294967295" required></label>
+<div class="actions"><button>Рассчитать</button><span id="error" role="alert"></span></div>
+</form></section>
+<section><h2>Лучшая особь</h2><div class="scroll" id="result" aria-live="polite"></div>
+<p class="note">S = −x² · ε = |x − x*| · x* — точка минимума на выбранном отрезке.</p></section>
+<section><div class="panelhead"><h2>Семь контрольных опытов</h2><button id="series" type="button">Провести серию</button></div>
+<p class="note">Фиксированные условия отчёта. Отрезок [−4; 6], зерно 6405. Опыты 2–7 меняют по одному параметру опыта 1.</p>
+<div class="scroll" id="experiments" aria-live="polite"></div></section>
+</main>
+<script src="ga.js"></script><script src="ui.js"></script>
+</html>
